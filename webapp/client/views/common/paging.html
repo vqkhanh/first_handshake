@@ -1,0 +1,15 @@
+<div class="col-md-6 float-left">
+    <ul class="pagination" ng-show="paging.total_page > 1">
+        <li class="page-item" ng-class="{'disabled':paging.current_page == 1}" ng-click="FirstPage()"><a class="page-link" href="#">First</a>
+        </li>
+        <li  ng-repeat="page in paging.pages"  class="page-item" ng-click="SetPage(page)"  ng-class="{'active':page == paging.current_page}">
+            <a class="page-link" ng-hide="(page - paging.current_page) > 3 || (paging.current_page - page) > 3" href="#" >{{ page }}</a>
+        </li>
+        
+        <li class="page-item" ng-class="{'disabled':paging.current_page == paging.total_page}" ng-click="EndPage()"><a class="page-link" href="#">End</a>
+        </li>
+    </ul> 
+</div>
+<div class="col-md-6 float-left">
+    <span class="paging-text">Page {{paging.current_page}} / {{paging.total_page}}. Tổng cộng {{paging.total_record}} records</span>
+</div>

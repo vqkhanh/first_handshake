@@ -1,0 +1,150 @@
+<div class="row" ng-controller="permissionManagementCnt as ctrl">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header mb-3">
+                <i class="fa fa-align-justify"></i>Quản lý nhóm quyền & quyền
+                <span class="float-right mr-2">
+                    <a class="switch" ng-hide="hide" ng-click="showAllFn()" href="#"><i class="fa fa-minus-square-o fa-lg"></i></a>
+                    <a ng-hide="!hide" ng-click="showAllFn()" href="#"><i class="fa fa-plus-square-o fa-lg"></i></a>
+                </span>
+                <span class="float-right mr-3">
+                    <a href="#" ng-click="showAddGroupFn()"><i class="icon-magnifier-add icons"></i> Thêm  </a>
+                </span>
+            </div>
+
+            <div class="row-sm">
+                <!--/ add group-->
+                <div class="col-md-6 float-left" ng-if="new_group">
+                    <div class="card">
+                        <div class="card-header">
+                            Thêm group mới
+                        </div>
+                        <div class="card-block">
+                            <div class="form-group">
+                                <input class="form-control mt-3 mb-3" ng-model="new_group.id" placeholder="ID" />
+                                <input class="form-control mt-3 mb-3" ng-model="new_group.name" placeholder="Tên nhóm" />
+                                <span ng-if="new_group.msg" class="text-danger mt-3">{{new_group.msg}}</span>
+                                <button type="button" ng-click="addNewGroupFn(new_group)" class="btn btn-primary mt-1">Lưu Group</button>
+                                <button type="button" ng-click="delNewGroupFn(new_group)" class="btn btn-danger mt-1 ml-3">Xóa Group</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--/ END add group-->
+            
+                <!--/.col-->
+                <div class="col-md-6 float-left d-initial" ng-repeat="(key, group) in data">
+                    <div class="card">
+                        <div class="card-header">
+                            {{group.name}}
+                            <span class="float-right">
+                                <a class="switch" ng-hide="group.hide" ng-click="showGroupFn(group)" href="#"><i class="fa fa-minus-square-o fa-lg"></i></a>
+                                <a ng-hide="!group.hide" ng-click="showGroupFn(group)" href="#"><i class="fa fa-plus-square-o fa-lg"></i></a>
+                            </span>
+                            <span class="float-right mr-3">
+                                <a href="#" ng-click="showEditGroupFn(group)"><i class="icon-pencil icons"></i> </a>
+                            </span>
+                            <div class="form-group" ng-show="group.isEdit">
+                                <span ng-if="group.msg" class="text-danger mt-3">{{group.msg}}</span>
+                                <input class="form-control mt-3" readonly  ng-model="group.id" />
+                                <input class="form-control mt-3 mb-3" ng-model="group.name" placeholder="Tên nhóm" />
+                                <button type="button" ng-click="updateGroupFn(group)" class="btn btn-primary mt-1">Lưu Group</button>
+                                <button type="button" ng-click="delGroupFn(group, event)" class="btn btn-danger mt-1 ml-3">Xóa Group</button>
+                            </div>
+                        </div>
+                        <div class="card-block" ng-hide="group.hide">
+                            <div class="form-group" ng-repeat="(g, action) in group.actions">
+                                <div class="row">
+                                    <div class="col-11">
+                                        <div class="row">
+                                            <span class="col-2 text-truncate pr-0">{{action._type}}</span>
+                                            <span class="col-10 text-truncate">{{action.url}}</span>
+                                        </div>
+                                        <div class="row">
+                                            <span class="col-2 text-truncate pr-0">{{action._order}}</span>
+                                            <span class="col-10 text-truncate">{{action.name}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-1 my-auto">
+                                        <span class="float-right">
+                                            <a href="#" ng-click="showEditActionFn(action)"><i class="icon-pencil icons"></i></a>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="form-group" ng-if="action.isEdit">
+                                    <input class="form-control mt-3" readonly ng-model="action._type"/>
+                                    <input class="form-control mt-3 mb-3" required ng-model="action.name" placeholder="Tên quyền" />
+                                    <input class="form-control mt-3 mb-3" ng-model="action._order" placeholder="Thứ tự quyền" />
+                                    <input class="form-control mt-3 mb-3" required ng-model="action.url" placeholder="controller/action" />
+                                    <span ng-if="action.msg" class="row text-danger mt-3">{{action.msg}}</span>
+                                    <button type="button" class="btn btn-primary mt-1" ng-click="updateActionFn(action)"><i class="fa fa-dot-circle-o"></i> Lưu Quyền</button>
+                                    <button type="button" class="btn btn-danger mt-1 ml-3" ng-click="delActionFn(group, action, event)"><i class="fa fa-remove"></i> Xóa Quyền</button>
+                                    <hr/>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <button type="button" class="btn btn-outline-primary btn-block" ng-click="showAddActionFn(group)"><i class="icon-magnifier-add icons"></i> Thêm action</button>
+                                <div class="form-group" ng-if="group.isAddAction">
+                                    <div class="form-group row mt-3">
+                                        <label class="col-md-3 form-control-label" for="_type">Loại quyền</label>
+                                        <div class="col-md-9">
+                                            <select name="_type" id="_type" ng-model="group.new_action._type" class="form-control">
+                                                <option value="">---Please select---</option> <!-- not selected / blank option -->
+                                                <option value="BHYT">BHYT</option> 
+                                                <option value="Quản lý kho">Quản lý kho</option>
+                                                <option value="Khoa nội trú">Khoa nội trú</option> 
+                                                <option value="Hoạt động năm">Hoạt động năm</option>
+                                                <option value="Nội trú">Nội trú</option> 
+                                                <option value="Danh mục">Danh mục</option>
+                                                <option value="Kho dược">Kho dược</option> 
+                                                <option value="Tổng hợp KCB">Tổng hợp KCB</option>
+                                                <option value="Ngoại trú">Ngoại trú</option> 
+                                                <option value="Admin">Admin</option>
+                                                <option value="Nhà thuốc">Nhà thuốc</option> 
+                                                <option value="Khác">Khác</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-md-3 form-control-label" for="name">Tên quyền</label>
+                                        <div class="col-md-9">
+                                            <input type="text" name="name" id="name" required ng-model="group.new_action.name" class="form-control" placeholder="Tên quyền">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-md-3 form-control-label" for="_order">Thứ tự quyền</label>
+                                        <div class="col-md-9">
+                                            <input type="text" name="_order" id="_order" ng-model="group.new_action._order" class="form-control" placeholder="Thứ tự quyền">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-md-3 form-control-label" for="url">controller/action</label>
+                                        <div class="col-md-9">
+                                            <input type="text" name="url" id="url" required ng-model="group.new_action.url" class="form-control" placeholder="controller/action">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-md-3 form-control-label" for="type_id">Loại</label>
+                                        <div class="col-md-9">
+                                            <select name="type_id" id="type_id" ng-model="group.new_action.act_type_id" class="form-control">
+                                                <option value="">---Please select---</option> <!-- not selected / blank option -->
+                                                <option value="Action">Chức năng</option> 
+                                                <option value="Report">Báo cáo</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <span ng-if="group.new_action.msg" class="row text-danger mt-3">{{group.new_action.msg}}</span>
+                                    <button type="button" class="btn btn-primary mt-1" ng-click="addActionFn(group, group.new_action)"><i class="fa fa-dot-circle-o"></i> Lưu Quyền</button>
+                                    <button type="button" class="btn btn-danger mt-1 ml-3" ng-click="showAddActionFn(group)"><i class="fa fa-close"></i> Đóng </button>
+                                    <hr/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!--/.col-->
+</div>

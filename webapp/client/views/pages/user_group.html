@@ -1,0 +1,49 @@
+<div class="row" ng-controller="user_groupCnt as ctrl">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fa fa-users"></i> Nhóm người dùng
+                <span class="float-right mr-1">
+                    <button class="btn btn-primary" ng-click="showUserFormFn(event, {deleted:0})"><i class="icon-magnifier-add icons"></i> Thêm  </button>
+                </span>
+                <span class="float-right mr-3">
+                    <button class="btn btn-primary" ng-click="exportToExcel('#group-tb', 'Nhóm user')"><i class="fa fa-file-excel-o fa-lg"></i> Xuất Excel </button>
+                </span>
+            </div>
+            <div class="card-block">
+                <div class="table-responsive">
+                <table id="group-tb" class="table table-bordered table-striped table-sm">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Parent</th>
+                            <th>Tên</th>
+                            <th>Giá trị</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="(key, value) in data_list">
+                            <td>{{$index + 1}}</td>
+                            <td>{{value.parent_id}}</td>
+                            <td nowrap>{{value.name}}</td>
+                            <td nowrap>{{value.value}}</td>
+                            <td>
+                                <span ng-if="value.deleted==0" class="text-primary pt-2 ml-3 mr-1"><i class="fa fa-power-off fa-lg"></i></span>
+                                <span ng-if="value.deleted==1" class="text-secondary pt-2 ml-3 mr-1"><i class="fa fa-times-circle fa-lg"></i></span>
+                            </td>
+                            <td nowrap>
+                                <button type="button" class="btn btn-warning btn-sm" title="Sửa" ng-click="showUserFormFn(event, value)"><i class="icon-pencil icons"></i> Sửa</button>
+                                <button type="button" class="btn btn-success btn-sm" title="Quyền" ng-click="goPermissionFn(value)"><i class="fa fa-power-off fa-lg"></i> Quyền</button>
+                                <button type="button" class="btn btn-primary btn-sm" title="Người dùng" ng-click="goUserFn(value)"><i class="fa fa-user fa-lg"></i> Người dùng</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--/.col-->
+</div>

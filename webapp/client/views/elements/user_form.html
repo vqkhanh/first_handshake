@@ -1,0 +1,75 @@
+<md-dialog class="col-md-9" aria-label="Thêm sửa user">
+    <div class="row card-header pl-2">
+        <h5 class="mt-2">Thêm/sửa user</h5>
+        <span flex></span>
+        <md-button class="md-icon-button" ng-click="cancelFn()">
+            <i class="fa fa-close"></i>
+        </md-button>
+    </div>
+    <form ng-cloak>
+    
+        <md-dialog-content>
+        <div class="md-dialog-content">
+            <div class="col-md-6 float-left">
+                <div class="form-group row">
+                    <label class="col-md-3 form-control-label text-md-right" for="username">Tài khoản</label>
+                    <div class="col-md-9">
+                        <input type="text" name="username" id="username" required ng-model="user.username" ng-readonly="user.isEdit" class="form-control" placeholder="Username">
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-3 form-control-label text-md-right" for="password">Mật khẩu</label>
+                    <div class="col-md-9">
+                        <input type="text" name="password" id="password" required ng-model="user.password" class="form-control" placeholder="Password">
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-md-3 form-control-label text-md-right" for="password2">Nhập lại</label>
+                    <div class="col-md-9">
+                        <input type="text" name="password2" id="password2" required  class="form-control" placeholder="Password">
+                    </div>
+                </div>
+                <div class="form-group row">
+                        <label class="col-md-3 form-control-label text-md-right" for="username">Chử ký</label>
+                        <div class="col-md-9">
+                            <input type="text" name="username" id="username" required ng-model="user.signature_url" class="form-control" placeholder="Chử ký">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-md-3 form-control-label text-md-right" >Kích hoạt</label>
+                        <div class="col-md-9">
+                            <label class="switch switch-default switch-text switch-info d-inline-block">
+                                <input type="checkbox" class="switch-input" ng-model="user.on">
+                                <span class="switch-label"  data-on="On" data-off="Off"></span>
+                                <span class="switch-handle"></span>                                
+                            </label>
+                        </div>
+                    </div>
+                </div>                
+            <div class="col-md-6 float-left">
+                <div class="form-group row">
+                    <label class="col-md-3 form-control-label text-md-right" for="role">Vai trò - nhóm</label>
+                    <div class="col-md-9">
+                        <!--select ng-model="user.acl_group_id" class="form-control" size="8" placeholder="Vai trò">
+                            <option ng-repeat="(key, value) in groups" value="{{value.id}}" >{{value.name}}</option>
+                        </select-->
+                        <select ng-model="user.group" class="form-control" ng-options="option.name for option in groups track by option.id" size="7">
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </md-dialog-content>
+    
+        <md-dialog-actions layout="row">
+        <span flex></span>
+        <div class="text-danger" ng-if="msg">{{msg}}</div>
+        <md-button ng-click="cancelFn('not useful')">
+            Bỏ qua
+        </md-button>
+        <md-button class="btn-primary" ng-click="saveFn('useful')">
+            Lưu
+        </md-button>
+        </md-dialog-actions>
+    </form>
+</md-dialog>

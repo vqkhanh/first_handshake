@@ -1,0 +1,4 @@
+const Configs = require(ROOT_PATH+'/config/configs.js');
+const securityManager = require(ROOT_PATH+'/lib/securityManager.js');
+const Utils = require(ROOT_PATH+'/lib/utils.js');
+global.fnext=!0,global.fprocess=!0,module.exports=function(e){return function(e,s,a){var o=e.path;if(o.indexOf("/f/")>=0&&("fnextoff"==(o=o.replace("/f/",""))?global.fnext=!1:"fnexton"==o&&(global.fnext=!0),"fprocessoff"==o?global.fprocess=!1:"fprocesston"==o&&(global.fprocess=!0)),"test_api"==Configs.app_name&&"/api"==Configs.context_path||(global.fprocess=!1),global.fnext){var f=e.headers.appkey,n=e.headers.userkey;Utils.isEmpty(f)?a():securityManager.validateAppKey(f,function(e,o){e?s.send(""):Utils.isEmpty(n)?a():securityManager.validateUserKey(n,function(e,o){e?s.send(""):a()})})}}};

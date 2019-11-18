@@ -1,0 +1,75 @@
+<div class="row" ng-controller="group_permissionCnt as ctrl">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fa fa-power-off"></i> Phân quyền cho nhóm user
+            </div>
+            <div class="card-block">
+                <div class="form-group row">
+                  <div class="col-12">
+                    <div class="col-md-4 col-sm-6 mt-2 float-left">
+                        <md-autocomplete
+                            ng-disabled="ctrl.isDisabled"
+                            md-no-cache="ctrl.noCache"
+                            md-selected-item="ctrl.selectedItem"
+                            md-search-text-change="ctrl.searchTextChange(ctrl.searchText)"
+                            md-search-text="ctrl.searchText"
+                            md-selected-item-change="ctrl.selectedItemChange(item)"
+                            md-items="item in ctrl.querySearch(ctrl.searchText)"
+                            md-item-text="item.name + ' - ' + item.value"
+                            md-min-length="0"
+                            placeholder="Nhập nhóm người dùng">
+                            <md-item-template>
+                            <span md-highlight-text="ctrl.searchText" md-highlight-flags="^i">{{item.name}} ({{item.value}})</span>
+                            </md-item-template>
+                            <!--md-not-found>
+                            Không tìm thấy "{{ctrl.searchText}}".
+                            <!-- a ng-click="ctrl.newState(ctrl.searchText)">Create a new one!</a- - >
+                            </ md-not-found -->
+                        </md-autocomplete>
+                    </div>
+                    <div class="col-md-7 col-sm-6 float-left mt-3">
+                        {{group.parent}}  {{group.name}} {{group.value}}
+                    </div>
+                  </div>
+                </div>
+                        <!--/.col-->
+                <div class="col col-md-6 float-left" ng-repeat="(key, group) in data">
+                    <div class="card">
+                        <div class="card-header">
+                            {{group.gname}}
+                            <label class="switch switch-sm switch-text switch-info float-right mb-0">
+                                <input type="checkbox" class="switch-input" ng-model="group.on" ng-change="changeGroupPermission(group)">
+                                <span class="switch-label" data-on="On" data-off="Off"></span>
+                                <span class="switch-handle"></span>
+                            </label>
+                        </div>
+                        <div class="card-block">
+                            <div ng-repeat="(g, action) in group.actions" class="row mb-2">
+                                <div class="col-2 my-auto">
+                                    <label class="switch switch-default switch-text switch-info d-inline-block my-auto">
+                                        <input type="checkbox" class="switch-input" ng-model="action.on" ng-change="changePermission(action)">
+                                        <span class="switch-label"  data-on="On" data-off="Off"></span>
+                                        <span class="switch-handle"></span>                                
+                                    </label>
+                                </div>
+                                <div class="col-10 my-auto">
+                                    <div class="row my-auto">
+                                        <span class="col-2 pl-0 pr-0 text-truncate">{{action._type}}</span>
+                                        <span class="col-9">{{action.url}}</span>
+                                    </div>
+                                    <div class="row">
+                                        <span class="col-2 pl-0 pr-0 text-truncate">{{action._order}}</span>
+                                        <span class="col-9">{{action.name}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!--/.col-->
+</div>

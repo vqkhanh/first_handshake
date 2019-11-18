@@ -1,0 +1,32 @@
+{
+  "name": "test_api",
+  "version": "1.0.1",
+  "description": "",
+  "main": "index.html",
+  "dependencies": {
+    "body-parser": "^1.18.2",
+    "cluster": "^0.7.7",
+    "express": "^4.16.2",
+    "mongodb": "^3.3.3",
+    "mysql": "^2.15.0",
+    "nconf": "^0.10.0",
+    "os": "^0.1.1",
+    "winston": "^2.4.0"
+  },
+  "devDependencies": {
+    "browser-sync": "^2.16.0",
+    "concurrently": "^3.5.1",
+    "main-bower-files": "^2.13.1",
+    "run-sequence": "^1.2.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "concurrently \"npm run client\" \"npm run serverd\"",
+    "server": "node index.js",
+    "serverd": "nodemon index.js",
+    "client": "gulp --gulpfile .//..//client//gulpfile.js serve",
+    "live": "node cluster.js"
+  },
+  "url": "",
+  "license": "MIT"
+}

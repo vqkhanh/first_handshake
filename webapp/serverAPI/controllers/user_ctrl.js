@@ -23,7 +23,6 @@ module.exports = class user_ctrl extends base_ctrl {
         logger.info('', this.constructor.name+".index");
         this.responeData(data, true, 200, "success");
     }
- 
     login_1 () {
         var t = this;
         var data = {};

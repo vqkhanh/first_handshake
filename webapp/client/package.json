@@ -6,10 +6,10 @@
   "dependencies": {
     "angular-cookies": "^1.6.7",
     "del": "^2.2.2",
-    "express": "^4.16.2"
+    "express": "^4.21.2"
   },
   "devDependencies": {
-    "browser-sync": "^2.16.0",
+    "browser-sync": "^2.29.3",
     "gulp": "^3.9.1",
     "gulp-bower-src": "^0.1.0",
     "gulp-concat": "^2.6.0",

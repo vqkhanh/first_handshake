@@ -14,7 +14,7 @@
     "winston": "^2.4.0"
   },
   "devDependencies": {
-    "browser-sync": "^2.16.0",
+    "browser-sync": "^2.29.3",
     "concurrently": "^3.5.1",
     "main-bower-files": "^2.13.1",
     "run-sequence": "^1.2.2"

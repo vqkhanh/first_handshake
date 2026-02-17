@@ -6,7 +6,7 @@
   "dependencies": {
     "body-parser": "^1.18.2",
     "cluster": "^0.7.7",
-    "express": "^4.16.2",
+    "express": "^4.21.2",
     "mongodb": "^3.3.3",
     "mysql": "^2.15.0",
     "nconf": "^0.10.0",
@@ -14,7 +14,7 @@
     "winston": "^2.4.0"
   },
   "devDependencies": {
-    "browser-sync": "^2.16.0",
+    "browser-sync": "^3.0.4",
     "concurrently": "^3.5.1",
     "main-bower-files": "^2.13.1",
     "run-sequence": "^1.2.2"
